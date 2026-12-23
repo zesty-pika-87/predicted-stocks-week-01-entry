@@ -7,11 +7,11 @@
 // so the aggression is paired with a hard daily loss cap, per-leg stops,
 // a profit trail, and no overnight carry: five steady positive days beat
 // one lottery day.
-export const UNIVERSE=['QQQ','TQQQ','SOXL','SPY','UPRO','NVDA','TSLA','AMD','MSTR','COIN','PLTR','SMCI','ARM','AVGO','META','HOOD','MU','BABA','SHOP','ORCL','ANET','VRT','IONQ','ASTS','CRWV','NBIS'];
+export const UNIVERSE=['QQQ','TQQQ','SOXL','SPY','UPRO','NVDA','TSLA','AMD','MSTR','COIN','PLTR','SMCI','ARM','AVGO','META','HOOD','MU','BABA','SHOP','ORCL','ANET','VRT','IONQ','ASTS','CRWV','NBIS','NFLX','APP','CRWD'];
 export const BENCH='QQQ';
 export const SESSIONS={'2026-12-23':21*60,'2026-12-24':18*60,'2026-12-28':21*60,'2026-12-29':21*60,'2026-12-30':21*60};
 export const OPEN_MIN=14*60+30;
-export const RISK={grossStrong:1.85,grossMid:1.25,grossWeak:0.65,perName:0.55,topN:5,dayStop:-0.012,dayHardStop:-0.02,legStop:0.02,trailArm:0.025,trailGive:0.009,minDelta:1500,cooldownMin:45};
+export const RISK={grossStrong:1.85,grossMid:1.25,grossWeak:0.75,perName:0.55,topN:5,dayStop:-0.012,dayHardStop:-0.02,legStop:0.02,trailArm:0.025,trailGive:0.009,minDelta:1500,cooldownMin:45};
 export function sessionPhase(now){
  const key=now.toISOString().slice(0,10);const close=SESSIONS[key];
  if(!close)return{key,phase:'closed',closeMin:null};
