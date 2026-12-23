@@ -1,0 +1,16 @@
+import assert from 'node:assert';
+import {sessionPhase,features,plan,rebalanceOrders,flattenOrders,dayExit} from '../node/strategy.mjs';
+assert.equal(sessionPhase(new Date('2026-12-24T17:55:00Z')).phase,'flatten');
+assert.equal(sessionPhase(new Date('2026-12-25T15:00:00Z')).phase,'closed');
+assert.equal(sessionPhase(new Date('2026-12-23T15:00:00Z')).phase,'trade');
+const start=1000;const mk=(a,b)=>[{t:start,c:a},{t:start+300,c:(a+b)/2},{t:start+600,c:b}];
+const feat=features({QQQ:mk(100,101),NVDA:mk(100,103),TSLA:mk(100,99)},start);
+const pl=plan(feat);assert.equal(pl.direction,1);assert.ok(pl.targets.get('NVDA')>0);
+const feat2=features({QQQ:mk(100,99),NVDA:mk(100,96),TSLA:mk(100,101)},start);
+const pl2=plan(feat2);assert.equal(pl2.direction,-1);assert.ok(pl2.targets.get('NVDA')<0);
+const orders=rebalanceOrders({targets:new Map([['NVDA',0.5]]),positions:new Map(),prices:new Map([['NVDA',100]]),equity:100000});
+assert.equal(orders[0].side,'buy');assert.ok(Math.abs(orders[0].qty-500)<1);
+assert.equal(flattenOrders(new Map([['NVDA',{qty:-10}]]))[0].side,'buy');
+assert.equal(dayExit({dayRet:-0.013,peakRet:0}),'day-stop');
+assert.equal(dayExit({dayRet:0.01,peakRet:0.03}),'profit-trail');
+console.log('all tests pass');
